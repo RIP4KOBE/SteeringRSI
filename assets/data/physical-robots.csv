@@ -1,0 +1,9 @@
+robot,task,library,successes,trials
+X-Trainer,Pick Fruit,Empty,3,10
+X-Trainer,Pick Fruit,Simulation,5,10
+X-Trainer,Stack Cups,Empty,2,10
+X-Trainer,Stack Cups,Simulation,4,10
+Unitree,Pick Fruit,Empty,3,10
+Unitree,Pick Fruit,Simulation,5,10
+Unitree,Stack Cups,Empty,2,10
+Unitree,Stack Cups,Simulation,4,10

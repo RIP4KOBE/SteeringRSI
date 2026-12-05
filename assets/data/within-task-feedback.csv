@@ -1,0 +1,5 @@
+arch,suite,metric,before_pct,after_pct,n
+RDT-1B,Object-Swap,success,11.0,50.0,100
+RDT-1B,Object-Swap,carry-drop failure,45.0,10.0,100
+π0.5,Object-Swap,success,15.0,42.0,100
+π0.5,Object-Swap,no-release timeout,41.0,13.0,100

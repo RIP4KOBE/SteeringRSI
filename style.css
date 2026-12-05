@@ -234,7 +234,7 @@ table.res{min-width:650px}.res caption{text-align:left;font-weight:700;padding:1
 .fig a.zoom{width:100%}.fig.concept a.zoom{aspect-ratio:651/645} #method .fig a.zoom{aspect-ratio:1020.6/608.5}
 
 #idea .head, #method .head {max-width: 960px}
-#method .head h2 {font-size: clamp(25px, 2.7vw, 36px); line-height: 1.23; text-wrap: pretty}
+#method .head h2 {text-wrap: balance}
 .question-index {
   list-style: none; margin: 0; padding: 0; display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 5vw, 64px);
@@ -255,15 +255,28 @@ table.res{min-width:650px}.res caption{text-align:left;font-weight:700;padding:1
 .evidence-grid > * {min-width: 0}
 .result-chart img {height: auto; width: 100%}
 .answer .evidence-note, .answer .result-chart figcaption {font-size: .92rem; color: var(--ink2); line-height: 1.6; margin: .85rem 0 0}
-.rollout-list {border-block: 1px solid var(--line); margin-top: 28px; padding: .95rem 0}
-.rollout-list summary {font-weight: 650; cursor: pointer; color: var(--accent)}
-.rollout-list[open] {padding-bottom: 1.4rem}
-.single-rollout {max-width: 680px; margin-top: 18px}
-.figure-link {display: inline-block; margin-top: .9rem; text-decoration: underline; text-underline-offset: .2em}
+.rollout-gallery, .outcome-grid, .hardware-grid {align-items: start}
+.answer .group-title {margin-top: clamp(30px, 4vw, 50px); text-wrap: balance}
+.answer .group-title + .evidence-grid {margin-top: 14px}
+.answer .individual {display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem; margin: .5rem 0 0}
+.answer .individual span {margin-right: .2rem; color: var(--ink2)}
+.answer .individual a, .result-resources a {text-decoration: underline; text-underline-offset: .2em}
+.rollout-gallery figcaption b {white-space: normal}
+.outcome-grid {display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 18px}
+.evidence-still img {width: 100%; height: auto; border: 1px solid var(--line)}
+.result-resources {display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .9rem}
+.hardware-grid {display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px}
+.hardware-pair {margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card)}
+.hardware-pair figcaption {margin-bottom: 10px; color: var(--ink)}
+.hardware-pair > div {display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px}
+.hardware-pair img {width: 100%; height: auto; border-radius: 6px}
+.hardware-pair span {font-size: .8rem; color: var(--ink2)}
 #q4 .tablewrap {max-width: 860px; margin-bottom: 15px}
 #q4 .res {min-width: 0; width: 100%}
 @media (max-width: 740px) {
-  .question-index, .evidence-grid {grid-template-columns: 1fr}
+  .question-index, .evidence-grid, .hardware-grid {grid-template-columns: 1fr}
+  .outcome-grid {grid-template-columns: repeat(2, minmax(0,1fr))}
+  .outcome-grid > :first-child {grid-column: 1 / -1}
   .answer, #results {padding-block: 54px}
   #q4 .res th, #q4 .res td {padding-inline: 7px; white-space: normal}
 }

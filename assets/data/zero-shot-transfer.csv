@@ -1,0 +1,5 @@
+policy,evaluation,successes,trials,success_pct,wilson95_low_pct,wilson95_high_pct
+RDT-1B,Unseen T8/T9,10,24,41.7,24.5,61.2
+RDT-1B,LIBERO-Goal,40,100,40.0,30.9,49.8
+RDT-1B,LIBERO-Spatial,55,100,55.0,45.2,64.4
+π0.5,Goal-Swap,38,100,38.0,29.1,47.8
