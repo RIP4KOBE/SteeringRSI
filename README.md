@@ -12,7 +12,7 @@ Serve this directory with `python -m http.server 8000` and open `http://localhos
 
 - Edit `index.html` for the abstract, experiments, captions and citation. All relative URLs work with the project subpath.
 - Replace `assets/SteeringRSI.pdf` with the public manuscript. Figures 1 and 2 are rendered from its embedded vector objects. Figure 3 is the embedded full-resolution image. The task stills and chart details are crops of this same Figure 3.
-- The gallery includes nine side-by-side comparisons, their eighteen individual clips, and seven further rollouts. Keep media and matching JPEG posters in `assets/videos/` and `assets/posters/`. Each clip identifies its simulation condition.
+- The experiment index links to Q1–Q4. Q1 pairs Table I with the baseline comparisons and timing plot. Q2 pairs before-and-after rollouts with stage failures. Q3 presents held-out success. Q4 pairs Table II with the hardware panel in Figure 3. The simulation sections include nine side-by-side comparisons, their eighteen individual clips, and seven further rollouts. Keep media and matching JPEG posters in `assets/videos/` and `assets/posters/`. Each clip identifies its simulation condition.
 - Table I reproduces the policy-specific suite rows and Table II gives successes out of ten. Q3 reports observed success with inherited skills, while Q4 compares against an empty library.
 - `site.js` implements the theme, responsive navigation, video previews, accessible media dialog and BibTeX copy control.
 

@@ -3,7 +3,7 @@
 <title>SteeringRSI: Self-Improving Steering for Persistent Deployment of Generalist Robot Policies</title><meta name="description" content="SteeringRSI uses execution feedback to improve inference-time steering and distills that experience into skills for later robot deployments."><meta property="og:type" content="website"><meta property="og:title" content="SteeringRSI: Self-Improving Steering for Persistent Deployment of Generalist Robot Policies"><meta property="og:image" content="https://rip4kobe.github.io/SteeringRSI/assets/hero.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head><body>
 <nav class="nav" aria-label="Sections">
 <div class="wrap navin"><a class="logo" href="#top">SteeringRSI</a>
-<div class="links" id="navlinks"><a href="#idea">Idea</a><a href="#method">Method</a><a href="#demos">Demos</a><a href="#sim">Transfer</a><a href="#results">Results</a><a href="#cite">BibTeX</a>
+<div class="links" id="navlinks"><a href="#idea">Idea</a><a href="#method">Method</a><a href="#results">Experiments</a><a href="#cite">BibTeX</a>
 </div><button class="menu" type="button" aria-controls="navlinks" aria-expanded="false">Sections</button><button class="theme" type="button" aria-label="Toggle dark mode">◐</button>
 </div></nav>
 <header class="hero" id="top"><video class="hero-bg" data-src="assets/hero.webm" poster="assets/hero.jpg" muted loop playsinline aria-hidden="true"></video>
@@ -19,8 +19,8 @@
 <div class="wrap">
 <div class="head">
 <p class="eyebrow">The idea</p>
-<h2>Why relearn the same grasp correction on every task?</h2>
-<p>A top-down grasp collides with the moka pot. A side approach works. SteeringRSI remembers when that correction helped, so the robot can use it when grasping a mug.</p>
+<h2>Can a robot improve its own steering during the current deployment and discover skills that transfer to subsequent tasks?</h2>
+<p>Our key insight is that persistent deployment adaptation can be viewed as a continual process of acquiring and accumulating steering knowledge.</p>
 </div>
 <figure class="fig wide concept"><a class="zoom" href="assets/fig/fig1.webp" data-label="Figure 1. Independent and persistent deployment adaptation."><img loading="lazy" src="assets/fig/fig1.webp" alt="Figure 1. Independent and persistent deployment adaptation."></a>
 <figcaption><b>Fig. 1.</b> Prior methods adapt pretrained generalist policies separately for each task (top). We propose SteeringRSI (bottom), a self-improving system that distills deployment experience into reusable steering skills, giving new tasks a better starting strategy and reducing repeated adaptation.</figcaption></figure>
@@ -33,7 +33,7 @@
 <div class="wrap">
 <div class="head">
 <p class="eyebrow">Method</p>
-<h2>How a steering correction becomes a reusable skill</h2>
+<h2>We introduce SteeringRSI, a self-improving steering framework that distills knowledge gained during adaptation into reusable steering skills for persistent deployment.</h2>
 </div>
 <figure class="fig wide "><a class="zoom" href="assets/fig/fig2.webp" data-label="Figure 2. The three levels of evolution in SteeringRSI."><img loading="lazy" src="assets/fig/fig2.webp" alt="Figure 2. The three levels of evolution in SteeringRSI."></a>
 <figcaption><b>Fig. 2.</b> SteeringRSI adapts a frozen policy for persistent deployment at three levels. <i>Action evolution (top left).</i> Within each action chunk, Evolutionary Steering refines candidates toward the task objective. <i>Steering evolution (top right).</i> Across rollouts, SteeringRSI uses execution feedback to link effective strategy revisions to specific physical conditions. <i>Skill evolution (bottom).</i> Across tasks, it distills this knowledge into steering skills for later deployments.</figcaption></figure>
@@ -45,183 +45,17 @@
 <li><span class="level">Skill evolution</span><h3>Reuse the correction when its conditions return</h3>
 <p>Across tasks, verified revisions become reusable skills associated with the physical conditions under which they helped.</p></li></ol>
 </div></section>
-<section id="demos" class="band">
-<div class="wrap">
-<div class="head">
-<p class="eyebrow">Demonstrations</p>
-<h2>Paired rollouts across three frozen policies</h2>
-<p>Each comparison uses the same task and starting condition. Open a clip for playback controls or open the two individual rollouts below it.</p>
-</div>
-<h3 class="group-title">π₀.₅</h3>
-<div class="big3">
-<div>
-<figure class="clip"><a class="zoom" href="assets/videos/pi05_fig3a_butter_side_by_side.mp4" data-label="π₀.₅ · Object-Swap · Butter into basket · Pick the butter and place it in the basket" aria-label="Play π₀.₅ · Object-Swap · Butter into basket · Pick the butter and place it in the basket"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/pi05_fig3a_butter_side_by_side.mp4" poster="assets/posters/pi05_fig3a_butter_side_by_side.jpg" aria-hidden="true"></video></a>
-<figcaption><b>Butter into basket</b><span>Before Evolution / SteeringRSI · 720 / 166 steps</span></figcaption></figure>
-<div class="individual">Individual rollouts: <a class="zoom" data-label="Pick the butter and place it in the basket · Before Evolution" href="assets/videos/pi05_fig3a_butter_before.mp4">Before Evolution</a> · <a class="zoom" data-label="Pick the butter and place it in the basket · SteeringRSI" href="assets/videos/pi05_fig3a_butter_steeringrsi.mp4">SteeringRSI</a>
-</div>
-</div>
-<div>
-<figure class="clip"><a class="zoom" href="assets/videos/pi05_object_salad_dressing_side_by_side.mp4" data-label="π₀.₅ · Object-Swap · Salad dressing into basket · Pick the salad dressing and place it in the basket" aria-label="Play π₀.₅ · Object-Swap · Salad dressing into basket · Pick the salad dressing and place it in the basket"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/pi05_object_salad_dressing_side_by_side.mp4" poster="assets/posters/pi05_object_salad_dressing_side_by_side.jpg" aria-hidden="true"></video></a>
-<figcaption><b>Salad dressing into basket</b><span>Before Evolution / SteeringRSI · 720 / 268 steps</span></figcaption></figure>
-<div class="individual">Individual rollouts: <a class="zoom" data-label="Pick the salad dressing and place it in the basket · Before Evolution" href="assets/videos/pi05_object_salad_dressing_before.mp4">Before Evolution</a> · <a class="zoom" data-label="Pick the salad dressing and place it in the basket · SteeringRSI" href="assets/videos/pi05_object_salad_dressing_steeringrsi.mp4">SteeringRSI</a>
-</div>
-</div>
-<div>
-<figure class="clip"><a class="zoom" href="assets/videos/pi05_goal_stove_side_by_side.mp4" data-label="π₀.₅ · Goal-Swap · Turn on the stove · turn on the stove" aria-label="Play π₀.₅ · Goal-Swap · Turn on the stove · turn on the stove"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/pi05_goal_stove_side_by_side.mp4" poster="assets/posters/pi05_goal_stove_side_by_side.jpg" aria-hidden="true"></video></a>
-<figcaption><b>Turn on the stove</b><span>Base / SteeringRSI · 720 / 148 steps</span></figcaption></figure>
-<div class="individual">Individual rollouts: <a class="zoom" data-label="turn on the stove · Base" href="assets/videos/pi05_goal_stove_base.mp4">Base</a> · <a class="zoom" data-label="turn on the stove · SteeringRSI" href="assets/videos/pi05_goal_stove_steeringrsi.mp4">SteeringRSI</a>
-</div>
-</div>
-</div>
-<h3 class="group-title">RDT-1B</h3>
-<div class="big3">
-<div>
-<figure class="clip"><a class="zoom" href="assets/videos/rdt_object_chocolate_pudding_side_by_side.mp4" data-label="RDT-1B · Object-Swap · Pudding into basket · Pick the chocolate pudding and place it in the basket" aria-label="Play RDT-1B · Object-Swap · Pudding into basket · Pick the chocolate pudding and place it in the basket"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/rdt_object_chocolate_pudding_side_by_side.mp4" poster="assets/posters/rdt_object_chocolate_pudding_side_by_side.jpg" aria-hidden="true"></video></a>
-<figcaption><b>Pudding into basket</b><span>VLA-Pilot / SteeringRSI · 720 / 74 steps</span></figcaption></figure>
-<div class="individual">Individual rollouts: <a class="zoom" data-label="Pick the chocolate pudding and place it in the basket · VLA-Pilot" href="assets/videos/rdt_object_chocolate_pudding_vla_pilot.mp4">VLA-Pilot</a> · <a class="zoom" data-label="Pick the chocolate pudding and place it in the basket · SteeringRSI" href="assets/videos/rdt_object_chocolate_pudding_steeringrsi.mp4">SteeringRSI</a>
-</div>
-</div>
-<div>
-<figure class="clip"><a class="zoom" href="assets/videos/rdt_goal_stove_side_by_side.mp4" data-label="RDT-1B · LIBERO-Goal · Turn on the stove · Turn on the stove" aria-label="Play RDT-1B · LIBERO-Goal · Turn on the stove · Turn on the stove"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/rdt_goal_stove_side_by_side.mp4" poster="assets/posters/rdt_goal_stove_side_by_side.jpg" aria-hidden="true"></video></a>
-<figcaption><b>Turn on the stove</b><span>VLA-Pilot / SteeringRSI · 720 / 89 steps</span></figcaption></figure>
-<div class="individual">Individual rollouts: <a class="zoom" data-label="Turn on the stove · VLA-Pilot" href="assets/videos/rdt_goal_stove_vla_pilot.mp4">VLA-Pilot</a> · <a class="zoom" data-label="Turn on the stove · SteeringRSI" href="assets/videos/rdt_goal_stove_steeringrsi.mp4">SteeringRSI</a>
-</div>
-</div>
-<div>
-<figure class="clip"><a class="zoom" href="assets/videos/rdt_spatial_bowl_side_by_side.mp4" data-label="RDT-1B · LIBERO-Spatial · Bowl onto plate · Pick the akita black bowl from table center and place it on the plate" aria-label="Play RDT-1B · LIBERO-Spatial · Bowl onto plate · Pick the akita black bowl from table center and place it on the plate"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/rdt_spatial_bowl_side_by_side.mp4" poster="assets/posters/rdt_spatial_bowl_side_by_side.jpg" aria-hidden="true"></video></a>
-<figcaption><b>Bowl onto plate</b><span>VLA-Pilot / SteeringRSI · 720 / 57 steps</span></figcaption></figure>
-<div class="individual">Individual rollouts: <a class="zoom" data-label="Pick the akita black bowl from table center and place it on the plate · VLA-Pilot" href="assets/videos/rdt_spatial_bowl_vla_pilot.mp4">VLA-Pilot</a> · <a class="zoom" data-label="Pick the akita black bowl from table center and place it on the plate · SteeringRSI" href="assets/videos/rdt_spatial_bowl_steeringrsi.mp4">SteeringRSI</a>
-</div>
-</div>
-</div>
-<h3 class="group-title">VPP2</h3>
-<div class="big3">
-<div>
-<figure class="clip"><a class="zoom" href="assets/videos/vpp2_fig3b_blue_car_side_by_side.mp4" data-label="VPP2 · General Pickup · Pick up the blue race car · Pick up the blue race toy car by 10 cm" aria-label="Play VPP2 · General Pickup · Pick up the blue race car · Pick up the blue race toy car by 10 cm"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/vpp2_fig3b_blue_car_side_by_side.mp4" poster="assets/posters/vpp2_fig3b_blue_car_side_by_side.jpg" aria-hidden="true"></video></a>
-<figcaption><b>Pick up the blue race car</b><span>Base / SteeringRSI · 200 / 138 steps</span></figcaption></figure>
-<div class="individual">Individual rollouts: <a class="zoom" data-label="Pick up the blue race toy car by 10 cm · Base" href="assets/videos/vpp2_fig3b_blue_car_base.mp4">Base</a> · <a class="zoom" data-label="Pick up the blue race toy car by 10 cm · SteeringRSI" href="assets/videos/vpp2_fig3b_blue_car_steeringrsi.mp4">SteeringRSI</a>
-</div>
-</div>
-<div>
-<figure class="clip"><a class="zoom" href="assets/videos/vpp2_stack_bowls_l4_side_by_side.mp4" data-label="VPP2 · Stack Bowls · Stack bowls · layout 4 · Stack three bowls and return the arms home" aria-label="Play VPP2 · Stack Bowls · Stack bowls · layout 4 · Stack three bowls and return the arms home"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/vpp2_stack_bowls_l4_side_by_side.mp4" poster="assets/posters/vpp2_stack_bowls_l4_side_by_side.jpg" aria-hidden="true"></video></a>
-<figcaption><b>Stack bowls · layout 4</b><span>Base / SteeringRSI · 800 / 763 steps</span></figcaption></figure>
-<div class="individual">Individual rollouts: <a class="zoom" data-label="Stack three bowls and return the arms home · Base" href="assets/videos/vpp2_stack_bowls_l4_base.mp4">Base</a> · <a class="zoom" data-label="Stack three bowls and return the arms home · SteeringRSI" href="assets/videos/vpp2_stack_bowls_l4_steeringrsi.mp4">SteeringRSI</a>
-</div>
-</div>
-<div>
-<figure class="clip"><a class="zoom" href="assets/videos/vpp2_stack_bowls_l8_side_by_side.mp4" data-label="VPP2 · Stack Bowls · Stack bowls · layout 8 · Stack three bowls and return the arms home" aria-label="Play VPP2 · Stack Bowls · Stack bowls · layout 8 · Stack three bowls and return the arms home"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/vpp2_stack_bowls_l8_side_by_side.mp4" poster="assets/posters/vpp2_stack_bowls_l8_side_by_side.jpg" aria-hidden="true"></video></a>
-<figcaption><b>Stack bowls · layout 8</b><span>Base / SteeringRSI · 800 / 448 steps</span></figcaption></figure>
-<div class="individual">Individual rollouts: <a class="zoom" data-label="Stack three bowls and return the arms home · Base" href="assets/videos/vpp2_stack_bowls_l8_base.mp4">Base</a> · <a class="zoom" data-label="Stack three bowls and return the arms home · SteeringRSI" href="assets/videos/vpp2_stack_bowls_l8_steeringrsi.mp4">SteeringRSI</a>
-</div>
-</div>
-</div>
-</div></section>
-<section id="sim" class="">
-<div class="wrap">
-<div class="head">
-<p class="eyebrow">Cross-task transfer</p>
-<h2>What can a robot do before target-task feedback?</h2>
-<p>With inherited skills, RDT-1B achieves 41.7% zero-shot success on held-out T8/T9. These are full-system success rates; isolating the library’s contribution in simulation requires a matched empty-library comparison.</p>
-</div>
-<figure class="fig wide quant"><a class="zoom" href="assets/fig/q3.webp" data-label="Figure 3e. Four held-out zero-shot success rates with inherited skills."><img loading="lazy" src="assets/fig/q3.webp" alt="Figure 3e. Four held-out zero-shot success rates with inherited skills."></a>
-<figcaption><b>Fig. 3e.</b> RDT-1B: T8/T9, Goal and Spatial. π₀.₅: Goal-Swap. Error bars show 95% Wilson intervals.</figcaption></figure>
-</div></section>
-<section id="layouts" class="band">
-<div class="wrap">
-<div class="head">
-<p class="eyebrow">Simulation gallery</p>
-<h2>More steering rollouts</h2>
-<p>Individual executions on additional manipulation tasks and layouts. These clips illustrate behavior; the success rates are reported in Table I.</p>
-</div>
-<div class="big3">
-<figure class="clip"><a class="zoom" href="assets/videos/rdt_libero10_soup_and_cream_cheese_steeringrsi.mp4" data-label="RDT-1B · LIBERO-10 · LIBERO-10 · put both the alphabet soup and the cream cheese box in the basket" aria-label="Play RDT-1B · LIBERO-10 · LIBERO-10 · put both the alphabet soup and the cream cheese box in the basket"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/rdt_libero10_soup_and_cream_cheese_steeringrsi.mp4" poster="assets/posters/rdt_libero10_soup_and_cream_cheese_steeringrsi.jpg" aria-hidden="true"></video></a>
-<figcaption><b>LIBERO-10</b><span>RDT-1B · put both the alphabet soup and the cream cheese box in the basket</span></figcaption></figure>
-<figure class="clip"><a class="zoom" href="assets/videos/pi05_libero10_soup_and_sauce_steeringrsi.mp4" data-label="π₀.₅ · LIBERO-10-Swap · LIBERO-10-Swap · put both the alphabet soup and the tomato sauce in the basket" aria-label="Play π₀.₅ · LIBERO-10-Swap · LIBERO-10-Swap · put both the alphabet soup and the tomato sauce in the basket"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/pi05_libero10_soup_and_sauce_steeringrsi.mp4" poster="assets/posters/pi05_libero10_soup_and_sauce_steeringrsi.jpg" aria-hidden="true"></video></a>
-<figcaption><b>LIBERO-10-Swap</b><span>π₀.₅ · put both the alphabet soup and the tomato sauce in the basket</span></figcaption></figure>
-<figure class="clip"><a class="zoom" href="assets/videos/pi05_spatial_bowl_steeringrsi.mp4" data-label="π₀.₅ · Spatial-Swap · Spatial-Swap · pick up the black bowl on the ramekin and place it on the plate" aria-label="Play π₀.₅ · Spatial-Swap · Spatial-Swap · pick up the black bowl on the ramekin and place it on the plate"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/pi05_spatial_bowl_steeringrsi.mp4" poster="assets/posters/pi05_spatial_bowl_steeringrsi.jpg" aria-hidden="true"></video></a>
-<figcaption><b>Spatial-Swap</b><span>π₀.₅ · pick up the black bowl on the ramekin and place it on the plate</span></figcaption></figure>
-<figure class="clip"><a class="zoom" href="assets/videos/vpp2_pickup_power_bank_steeringrsi.mp4" data-label="VPP2 · General Pickup · General Pickup · Lift the black power bank by 10 cm" aria-label="Play VPP2 · General Pickup · General Pickup · Lift the black power bank by 10 cm"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/vpp2_pickup_power_bank_steeringrsi.mp4" poster="assets/posters/vpp2_pickup_power_bank_steeringrsi.jpg" aria-hidden="true"></video></a>
-<figcaption><b>General Pickup</b><span>VPP2 · Lift the black power bank by 10 cm</span></figcaption></figure>
-<figure class="clip"><a class="zoom" href="assets/videos/vpp2_pickup_paint_roller_steeringrsi.mp4" data-label="VPP2 · General Pickup · General Pickup · Lift the yellow-striped paint roller by 10 cm" aria-label="Play VPP2 · General Pickup · General Pickup · Lift the yellow-striped paint roller by 10 cm"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/vpp2_pickup_paint_roller_steeringrsi.mp4" poster="assets/posters/vpp2_pickup_paint_roller_steeringrsi.jpg" aria-hidden="true"></video></a>
-<figcaption><b>General Pickup</b><span>VPP2 · Lift the yellow-striped paint roller by 10 cm</span></figcaption></figure>
-<figure class="clip"><a class="zoom" href="assets/videos/vpp2_stack_bowls_l0_steeringrsi.mp4" data-label="VPP2 · Stack Bowls · Stack Bowls · Stack three bowls and return the arms home" aria-label="Play VPP2 · Stack Bowls · Stack Bowls · Stack three bowls and return the arms home"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/vpp2_stack_bowls_l0_steeringrsi.mp4" poster="assets/posters/vpp2_stack_bowls_l0_steeringrsi.jpg" aria-hidden="true"></video></a>
-<figcaption><b>Stack Bowls</b><span>VPP2 · Stack three bowls and return the arms home</span></figcaption></figure>
-<figure class="clip"><a class="zoom" href="assets/videos/vpp2_insert_tubes_l5_steeringrsi.mp4" data-label="VPP2 · Insert Tubes · Insert Tubes · Insert three tubes into the rack and return the arms home" aria-label="Play VPP2 · Insert Tubes · Insert Tubes · Insert three tubes into the rack and return the arms home"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/vpp2_insert_tubes_l5_steeringrsi.mp4" poster="assets/posters/vpp2_insert_tubes_l5_steeringrsi.jpg" aria-hidden="true"></video></a>
-<figcaption><b>Insert Tubes</b><span>VPP2 · Insert three tubes into the rack and return the arms home</span></figcaption></figure>
-</div>
-</div></section>
-<section id="examine" class="">
-<div class="wrap">
-<div class="head">
-<p class="eyebrow">Within-task improvement</p>
-<h2>Which failure changes after feedback?</h2>
-<p>On Object-Swap, RDT-1B drops the object during transport less often after revision (45% → 10%), and π₀.₅ times out without releasing it less often (41% → 13%).</p>
-</div>
-<figure class="fig wide quant"><a class="zoom" href="assets/fig/q2.webp" data-label="Figure 3d. Before and after strategy revision on Object-Swap."><img loading="lazy" src="assets/fig/q2.webp" alt="Figure 3d. Before and after strategy revision on Object-Swap."></a>
-<figcaption>Task success rises from 11% to 50% for RDT-1B and from 15% to 42% for π₀.₅.</figcaption></figure>
-</div></section>
-<section id="selfimprove" class="band">
-<div class="wrap">
-<div class="head">
-<p class="eyebrow">Execution feedback</p>
-<h2>A second approach after a missed grasp</h2>
-<p>On General Pickup, VPP2 with SteeringRSI succeeds on seven of ten layouts. The paired example in Fig. 3b shows a second approach that recovers a missed grasp.</p>
-</div>
-<div class="big2">
-<figure class="clip"><a class="zoom" href="assets/videos/vpp2_fig3b_blue_car_base.mp4" data-label="VPP2 · General Pickup · Frozen VPP2 · Pick up the blue race toy car by 10 cm" aria-label="Play VPP2 · General Pickup · Frozen VPP2 · Pick up the blue race toy car by 10 cm"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/vpp2_fig3b_blue_car_base.mp4" poster="assets/posters/vpp2_fig3b_blue_car_base.jpg" aria-hidden="true"></video></a>
-<figcaption><b>Frozen VPP2</b><span>Missed grasp · timeout at 200 steps</span></figcaption></figure>
-<figure class="clip"><a class="zoom" href="assets/videos/vpp2_fig3b_blue_car_steeringrsi.mp4" data-label="VPP2 · General Pickup · SteeringRSI · Pick up the blue race toy car by 10 cm" aria-label="Play VPP2 · General Pickup · SteeringRSI · Pick up the blue race toy car by 10 cm"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/vpp2_fig3b_blue_car_steeringrsi.mp4" poster="assets/posters/vpp2_fig3b_blue_car_steeringrsi.jpg" aria-hidden="true"></video></a>
-<figcaption><b>SteeringRSI</b><span>Second approach · lift at 138 steps</span></figcaption></figure>
-</div>
-</div></section>
-<section id="results" class="">
-<div class="wrap">
-<div class="head">
-<p class="eyebrow">Results</p>
-<h2>Four questions about persistent deployment</h2>
-</div>
-<figure class="fig wide "><a class="zoom" href="assets/fig/fig3.png" data-label="Figure 3. Simulation and real-world results, panels a through f."><img loading="lazy" src="assets/fig/fig3.png" alt="Figure 3. Simulation and real-world results, panels a through f."></a>
-<figcaption><b>Fig. 3.</b> (a, b) Paired simulation rollouts. (c) Zero-shot steering on physical robots. (d) Within-task feedback. (e) Zero-shot success with inherited skills. (f) Task success and execution time.</figcaption></figure>
-<div class="cards3 findings">
-<article class="card">
-<h3>Q1 · Steering performance</h3>
-<p>SteeringRSI achieves the highest average success for each policy. RDT-1B and π₀.₅ also run 1.62× and 1.85× faster than with VLA-Pilot, respectively.</p></article>
-<article class="card">
-<h3>Q2 · Deployment feedback</h3>
-<p>Revising the steering strategy reduces recurring transport and release failures on Object-Swap and increases task success with the policy weights frozen.</p></article>
-<article class="card">
-<h3>Q3 · Inherited skills</h3>
-<p>Before target-task updates, SteeringRSI completes held-out simulation tasks. RDT-1B reaches 40% on Goal and 55% on Spatial; π₀.₅ reaches 38% on Goal-Swap.</p></article>
-<article class="card">
-<h3>Q4 · Sim-to-real transfer</h3>
-<p>With all other steering components held fixed, switching to simulation-derived skills raises observed zero-shot success on both tested tasks on each robot.</p></article>
-</div>
-</div></section>
-<section id="reuse" class="band">
-<div class="wrap">
-<div class="head">
-<p class="eyebrow">Skill reuse</p>
-<h2>From simulation to the first physical deployment</h2>
-<p>Pick Fruit requires placing the fruit inside a container. Stack Cups requires nesting one cup inside the other.</p>
-</div>
-<div class="reuse3">
-<div><b>10/40</b><span>Successful trials with an empty library</span>
-</div>
-<div><b>18/40</b><span>Successful trials with simulation-derived skills</span>
-</div>
-<div><b>+20 pp</b><span>Observed gain on each task on each robot</span>
-</div>
-</div>
-<p>Each condition has ten trials. The observed gain is two additional successes per robot–task pair, so its magnitude on hardware remains uncertain.</p>
-</div></section>
-<section id="table" class="">
-<div class="wrap">
-<div class="head">
-<p class="eyebrow">All results</p>
-<h2>Simulation and real robots, by task</h2>
-<p>Table I compares methods within the same frozen policy. Bold entries mark the best simulation result in each row, including ties.</p>
-</div>
-<div class="tablewrap" tabindex="0" role="region" aria-label="Table I. Simulation success rates (%)">
+<section id="results" class="band" aria-labelledby="experiments-title"><div class="wrap">
+<header class="head"><h2 id="experiments-title">Experiments</h2></header>
+<ol class="question-index" aria-label="Experimental questions">
+<li><a href="#q1"><span>Q1</span>How does SteeringRSI compare with state-of-the-art inference-time steering methods?</a></li>
+<li><a href="#q2"><span>Q2</span>Can SteeringRSI use deployment feedback to improve a frozen policy’s performance over successive rollouts of the same task?</a></li>
+<li><a href="#q3"><span>Q3</span>What zero-shot success does SteeringRSI achieve on held-out tasks with inherited skills?</a></li>
+<li><a href="#q4"><span>Q4</span>Can steering skills acquired in simulation improve zero-shot task success on physical robots?</a></li>
+</ol></div></section>
+<section id="q1" class="answer" aria-labelledby="q1-title"><div class="wrap"><header class="head"><p class="eyebrow">Q1</p><h2 id="q1-title">SteeringRSI achieves the highest average success for all three policies</h2></header>
+<p class="result-lead">SteeringRSI reaches 35.8% average success on RDT-1B, 26.6% on π₀.₅ and 60.0% on VPP2. Those results exceed the strongest baseline for each policy by 29.8, 8.8 and 30.0 percentage points, respectively. Across all four RDT-1B suites, the unsteered policy and V-GPS both score 0%. Evolutionary Steering can explore beyond the initial sample by generating new candidates from promising proposals.</p>
+<div id="table" class="tablewrap" tabindex="0" role="region" aria-label="Table I. Simulation success rates (%)">
 <table class="res">
 <caption>Table I. Simulation success rates (%)</caption>
 <thead>
@@ -245,6 +79,94 @@
 <tr><th scope="row">Insert Tubes</th><td style="--v:70.0"><strong>70.0</strong></td><td style="--v:70.0"><strong>70.0</strong></td><td style="--v:10.0">10.0</td><td style="--v:70.0"><strong>70.0</strong></td><td style="--v:60.0">60.0</td></tr>
 <tr><th scope="row">Average</th><td style="--v:23.3">23.3</td><td style="--v:26.7">26.7</td><td style="--v:10.0">10.0</td><td style="--v:30.0">30.0</td><td style="--v:60.0"><strong>60.0</strong></td></tr></tbody></table>
 </div>
+<div class="evidence-grid">
+<div id="selfimprove"><div>
+<figure class="clip"><a class="zoom" href="assets/videos/vpp2_fig3b_blue_car_side_by_side.mp4" data-label="VPP2 · General Pickup · Pick up the blue race car · Pick up the blue race toy car by 10 cm" aria-label="Play VPP2 · General Pickup · Pick up the blue race car · Pick up the blue race toy car by 10 cm"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/vpp2_fig3b_blue_car_side_by_side.mp4" poster="assets/posters/vpp2_fig3b_blue_car_side_by_side.jpg" aria-hidden="true"></video></a>
+<figcaption><b>Pick up the blue race car</b><span>Base / SteeringRSI · 200 / 138 steps</span></figcaption></figure>
+<div class="individual">Individual rollouts: <a class="zoom" data-label="Pick up the blue race toy car by 10 cm · Base" href="assets/videos/vpp2_fig3b_blue_car_base.mp4">Base</a> · <a class="zoom" data-label="Pick up the blue race toy car by 10 cm · SteeringRSI" href="assets/videos/vpp2_fig3b_blue_car_steeringrsi.mp4">SteeringRSI</a>
+</div>
+</div><p class="evidence-note"><b>Fig. 3b.</b> In this General Pickup trial, steered VPP2 recovers from a missed grasp on its second approach. Across the ten layouts, it succeeds on seven, compared with two for VLS.</p></div>
+<figure class="fig result-chart"><a class="zoom" href="assets/fig/q1-time.webp" data-label="Fig. 3f. Average suite success versus wall-clock time relative to VLA-Pilot."><img loading="lazy" src="assets/fig/q1-time.webp" alt="Fig. 3f. Average suite success versus wall-clock time relative to VLA-Pilot."></a><figcaption><b>Fig. 3f.</b> Relative to VLA-Pilot, RDT-1B and π₀.₅ run 1.62× and 1.85× faster with SteeringRSI, respectively.</figcaption></figure>
+</div>
+<details id="demos" class="rollout-list"><summary>More baseline comparisons and simulation rollouts</summary>
+<h3 class="group-title">RDT-1B</h3><div class="big3">
+<div>
+<figure class="clip"><a class="zoom" href="assets/videos/rdt_object_chocolate_pudding_side_by_side.mp4" data-label="RDT-1B · Object-Swap · Pudding into basket · Pick the chocolate pudding and place it in the basket" aria-label="Play RDT-1B · Object-Swap · Pudding into basket · Pick the chocolate pudding and place it in the basket"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/rdt_object_chocolate_pudding_side_by_side.mp4" poster="assets/posters/rdt_object_chocolate_pudding_side_by_side.jpg" aria-hidden="true"></video></a>
+<figcaption><b>Pudding into basket</b><span>VLA-Pilot / SteeringRSI · 720 / 74 steps</span></figcaption></figure>
+<div class="individual">Individual rollouts: <a class="zoom" data-label="Pick the chocolate pudding and place it in the basket · VLA-Pilot" href="assets/videos/rdt_object_chocolate_pudding_vla_pilot.mp4">VLA-Pilot</a> · <a class="zoom" data-label="Pick the chocolate pudding and place it in the basket · SteeringRSI" href="assets/videos/rdt_object_chocolate_pudding_steeringrsi.mp4">SteeringRSI</a>
+</div>
+</div>
+<div>
+<figure class="clip"><a class="zoom" href="assets/videos/rdt_goal_stove_side_by_side.mp4" data-label="RDT-1B · LIBERO-Goal · Turn on the stove · Turn on the stove" aria-label="Play RDT-1B · LIBERO-Goal · Turn on the stove · Turn on the stove"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/rdt_goal_stove_side_by_side.mp4" poster="assets/posters/rdt_goal_stove_side_by_side.jpg" aria-hidden="true"></video></a>
+<figcaption><b>Turn on the stove</b><span>VLA-Pilot / SteeringRSI · 720 / 89 steps</span></figcaption></figure>
+<div class="individual">Individual rollouts: <a class="zoom" data-label="Turn on the stove · VLA-Pilot" href="assets/videos/rdt_goal_stove_vla_pilot.mp4">VLA-Pilot</a> · <a class="zoom" data-label="Turn on the stove · SteeringRSI" href="assets/videos/rdt_goal_stove_steeringrsi.mp4">SteeringRSI</a>
+</div>
+</div>
+<div>
+<figure class="clip"><a class="zoom" href="assets/videos/rdt_spatial_bowl_side_by_side.mp4" data-label="RDT-1B · LIBERO-Spatial · Bowl onto plate · Pick the akita black bowl from table center and place it on the plate" aria-label="Play RDT-1B · LIBERO-Spatial · Bowl onto plate · Pick the akita black bowl from table center and place it on the plate"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/rdt_spatial_bowl_side_by_side.mp4" poster="assets/posters/rdt_spatial_bowl_side_by_side.jpg" aria-hidden="true"></video></a>
+<figcaption><b>Bowl onto plate</b><span>VLA-Pilot / SteeringRSI · 720 / 57 steps</span></figcaption></figure>
+<div class="individual">Individual rollouts: <a class="zoom" data-label="Pick the akita black bowl from table center and place it on the plate · VLA-Pilot" href="assets/videos/rdt_spatial_bowl_vla_pilot.mp4">VLA-Pilot</a> · <a class="zoom" data-label="Pick the akita black bowl from table center and place it on the plate · SteeringRSI" href="assets/videos/rdt_spatial_bowl_steeringrsi.mp4">SteeringRSI</a>
+</div>
+</div></div><h3 class="group-title">π₀.₅</h3><div class="big3">
+<div>
+<figure class="clip"><a class="zoom" href="assets/videos/pi05_goal_stove_side_by_side.mp4" data-label="π₀.₅ · Goal-Swap · Turn on the stove · turn on the stove" aria-label="Play π₀.₅ · Goal-Swap · Turn on the stove · turn on the stove"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/pi05_goal_stove_side_by_side.mp4" poster="assets/posters/pi05_goal_stove_side_by_side.jpg" aria-hidden="true"></video></a>
+<figcaption><b>Turn on the stove</b><span>Base / SteeringRSI · 720 / 148 steps</span></figcaption></figure>
+<div class="individual">Individual rollouts: <a class="zoom" data-label="turn on the stove · Base" href="assets/videos/pi05_goal_stove_base.mp4">Base</a> · <a class="zoom" data-label="turn on the stove · SteeringRSI" href="assets/videos/pi05_goal_stove_steeringrsi.mp4">SteeringRSI</a>
+</div>
+</div></div><h3 class="group-title">VPP2</h3><div class="big3">
+<div>
+<figure class="clip"><a class="zoom" href="assets/videos/vpp2_stack_bowls_l4_side_by_side.mp4" data-label="VPP2 · Stack Bowls · Stack bowls · layout 4 · Stack three bowls and return the arms home" aria-label="Play VPP2 · Stack Bowls · Stack bowls · layout 4 · Stack three bowls and return the arms home"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/vpp2_stack_bowls_l4_side_by_side.mp4" poster="assets/posters/vpp2_stack_bowls_l4_side_by_side.jpg" aria-hidden="true"></video></a>
+<figcaption><b>Stack bowls · layout 4</b><span>Base / SteeringRSI · 800 / 763 steps</span></figcaption></figure>
+<div class="individual">Individual rollouts: <a class="zoom" data-label="Stack three bowls and return the arms home · Base" href="assets/videos/vpp2_stack_bowls_l4_base.mp4">Base</a> · <a class="zoom" data-label="Stack three bowls and return the arms home · SteeringRSI" href="assets/videos/vpp2_stack_bowls_l4_steeringrsi.mp4">SteeringRSI</a>
+</div>
+</div>
+<div>
+<figure class="clip"><a class="zoom" href="assets/videos/vpp2_stack_bowls_l8_side_by_side.mp4" data-label="VPP2 · Stack Bowls · Stack bowls · layout 8 · Stack three bowls and return the arms home" aria-label="Play VPP2 · Stack Bowls · Stack bowls · layout 8 · Stack three bowls and return the arms home"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/vpp2_stack_bowls_l8_side_by_side.mp4" poster="assets/posters/vpp2_stack_bowls_l8_side_by_side.jpg" aria-hidden="true"></video></a>
+<figcaption><b>Stack bowls · layout 8</b><span>Base / SteeringRSI · 800 / 448 steps</span></figcaption></figure>
+<div class="individual">Individual rollouts: <a class="zoom" data-label="Stack three bowls and return the arms home · Base" href="assets/videos/vpp2_stack_bowls_l8_base.mp4">Base</a> · <a class="zoom" data-label="Stack three bowls and return the arms home · SteeringRSI" href="assets/videos/vpp2_stack_bowls_l8_steeringrsi.mp4">SteeringRSI</a>
+</div>
+</div></div>
+<h3 id="layouts" class="group-title">Additional tasks and layouts</h3><div class="big3">
+<figure class="clip"><a class="zoom" href="assets/videos/rdt_libero10_soup_and_cream_cheese_steeringrsi.mp4" data-label="RDT-1B · LIBERO-10 · LIBERO-10 · put both the alphabet soup and the cream cheese box in the basket" aria-label="Play RDT-1B · LIBERO-10 · LIBERO-10 · put both the alphabet soup and the cream cheese box in the basket"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/rdt_libero10_soup_and_cream_cheese_steeringrsi.mp4" poster="assets/posters/rdt_libero10_soup_and_cream_cheese_steeringrsi.jpg" aria-hidden="true"></video></a>
+<figcaption><b>LIBERO-10</b><span>RDT-1B · put both the alphabet soup and the cream cheese box in the basket</span></figcaption></figure>
+<figure class="clip"><a class="zoom" href="assets/videos/pi05_libero10_soup_and_sauce_steeringrsi.mp4" data-label="π₀.₅ · LIBERO-10-Swap · LIBERO-10-Swap · put both the alphabet soup and the tomato sauce in the basket" aria-label="Play π₀.₅ · LIBERO-10-Swap · LIBERO-10-Swap · put both the alphabet soup and the tomato sauce in the basket"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/pi05_libero10_soup_and_sauce_steeringrsi.mp4" poster="assets/posters/pi05_libero10_soup_and_sauce_steeringrsi.jpg" aria-hidden="true"></video></a>
+<figcaption><b>LIBERO-10-Swap</b><span>π₀.₅ · put both the alphabet soup and the tomato sauce in the basket</span></figcaption></figure>
+<figure class="clip"><a class="zoom" href="assets/videos/pi05_spatial_bowl_steeringrsi.mp4" data-label="π₀.₅ · Spatial-Swap · Spatial-Swap · pick up the black bowl on the ramekin and place it on the plate" aria-label="Play π₀.₅ · Spatial-Swap · Spatial-Swap · pick up the black bowl on the ramekin and place it on the plate"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/pi05_spatial_bowl_steeringrsi.mp4" poster="assets/posters/pi05_spatial_bowl_steeringrsi.jpg" aria-hidden="true"></video></a>
+<figcaption><b>Spatial-Swap</b><span>π₀.₅ · pick up the black bowl on the ramekin and place it on the plate</span></figcaption></figure>
+<figure class="clip"><a class="zoom" href="assets/videos/vpp2_pickup_power_bank_steeringrsi.mp4" data-label="VPP2 · General Pickup · General Pickup · Lift the black power bank by 10 cm" aria-label="Play VPP2 · General Pickup · General Pickup · Lift the black power bank by 10 cm"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/vpp2_pickup_power_bank_steeringrsi.mp4" poster="assets/posters/vpp2_pickup_power_bank_steeringrsi.jpg" aria-hidden="true"></video></a>
+<figcaption><b>General Pickup</b><span>VPP2 · Lift the black power bank by 10 cm</span></figcaption></figure>
+<figure class="clip"><a class="zoom" href="assets/videos/vpp2_pickup_paint_roller_steeringrsi.mp4" data-label="VPP2 · General Pickup · General Pickup · Lift the yellow-striped paint roller by 10 cm" aria-label="Play VPP2 · General Pickup · General Pickup · Lift the yellow-striped paint roller by 10 cm"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/vpp2_pickup_paint_roller_steeringrsi.mp4" poster="assets/posters/vpp2_pickup_paint_roller_steeringrsi.jpg" aria-hidden="true"></video></a>
+<figcaption><b>General Pickup</b><span>VPP2 · Lift the yellow-striped paint roller by 10 cm</span></figcaption></figure>
+<figure class="clip"><a class="zoom" href="assets/videos/vpp2_stack_bowls_l0_steeringrsi.mp4" data-label="VPP2 · Stack Bowls · Stack Bowls · Stack three bowls and return the arms home" aria-label="Play VPP2 · Stack Bowls · Stack Bowls · Stack three bowls and return the arms home"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/vpp2_stack_bowls_l0_steeringrsi.mp4" poster="assets/posters/vpp2_stack_bowls_l0_steeringrsi.jpg" aria-hidden="true"></video></a>
+<figcaption><b>Stack Bowls</b><span>VPP2 · Stack three bowls and return the arms home</span></figcaption></figure>
+<figure class="clip"><a class="zoom" href="assets/videos/vpp2_insert_tubes_l5_steeringrsi.mp4" data-label="VPP2 · Insert Tubes · Insert Tubes · Insert three tubes into the rack and return the arms home" aria-label="Play VPP2 · Insert Tubes · Insert Tubes · Insert three tubes into the rack and return the arms home"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/vpp2_insert_tubes_l5_steeringrsi.mp4" poster="assets/posters/vpp2_insert_tubes_l5_steeringrsi.jpg" aria-hidden="true"></video></a>
+<figcaption><b>Insert Tubes</b><span>VPP2 · Insert three tubes into the rack and return the arms home</span></figcaption></figure>
+</div>
+</details>
+</div></section>
+<section id="q2" class="answer band" aria-labelledby="q2-title"><div class="wrap"><header class="head"><p class="eyebrow">Q2</p><h2 id="q2-title">Deployment feedback improves success on the current task</h2></header>
+<p class="result-lead" id="examine">The policy weights stay fixed as SteeringRSI revises the steering strategy on Object-Swap. RDT-1B’s transport drops fall from 45% to 10%, and its task success rises from 11% to 50%. For π₀.₅, timeouts without release fall from 41% to 13%, and task success rises from 15% to 42%.</p>
+<div class="evidence-grid"><div><div>
+<figure class="clip"><a class="zoom" href="assets/videos/pi05_fig3a_butter_side_by_side.mp4" data-label="π₀.₅ · Object-Swap · Butter into basket · Pick the butter and place it in the basket" aria-label="Play π₀.₅ · Object-Swap · Butter into basket · Pick the butter and place it in the basket"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/pi05_fig3a_butter_side_by_side.mp4" poster="assets/posters/pi05_fig3a_butter_side_by_side.jpg" aria-hidden="true"></video></a>
+<figcaption><b>Butter into basket</b><span>Before Evolution / SteeringRSI · 720 / 166 steps</span></figcaption></figure>
+<div class="individual">Individual rollouts: <a class="zoom" data-label="Pick the butter and place it in the basket · Before Evolution" href="assets/videos/pi05_fig3a_butter_before.mp4">Before Evolution</a> · <a class="zoom" data-label="Pick the butter and place it in the basket · SteeringRSI" href="assets/videos/pi05_fig3a_butter_steeringrsi.mp4">SteeringRSI</a>
+</div>
+</div><p class="evidence-note"><b>Fig. 3a.</b> From the same start, π₀.₅ carries the butter over the basket in both rollouts. The original strategy times out after 720 steps. With the revised release condition, the robot places the butter in 166 steps.</p></div>
+<figure class="fig result-chart"><a class="zoom" href="assets/fig/q2.webp" data-label="Fig. 3d. Task success and recurring failures before and after steering revisions on Object-Swap."><img loading="lazy" src="assets/fig/q2.webp" alt="Fig. 3d. Task success and recurring failures before and after steering revisions on Object-Swap."></a><figcaption><b>Fig. 3d.</b> Task success and stage failures on Object-Swap before and after steering revisions.</figcaption></figure></div>
+<details class="rollout-list"><summary>Another before-and-after rollout on Object-Swap</summary><div class="single-rollout"><div>
+<figure class="clip"><a class="zoom" href="assets/videos/pi05_object_salad_dressing_side_by_side.mp4" data-label="π₀.₅ · Object-Swap · Salad dressing into basket · Pick the salad dressing and place it in the basket" aria-label="Play π₀.₅ · Object-Swap · Salad dressing into basket · Pick the salad dressing and place it in the basket"><video class="lazy" muted playsinline loop preload="none" data-src="assets/videos/pi05_object_salad_dressing_side_by_side.mp4" poster="assets/posters/pi05_object_salad_dressing_side_by_side.jpg" aria-hidden="true"></video></a>
+<figcaption><b>Salad dressing into basket</b><span>Before Evolution / SteeringRSI · 720 / 268 steps</span></figcaption></figure>
+<div class="individual">Individual rollouts: <a class="zoom" data-label="Pick the salad dressing and place it in the basket · Before Evolution" href="assets/videos/pi05_object_salad_dressing_before.mp4">Before Evolution</a> · <a class="zoom" data-label="Pick the salad dressing and place it in the basket · SteeringRSI" href="assets/videos/pi05_object_salad_dressing_steeringrsi.mp4">SteeringRSI</a>
+</div>
+</div></div></details>
+</div></section>
+<section id="q3" class="answer" aria-labelledby="q3-title"><div class="wrap"><header class="head"><p class="eyebrow">Q3</p><h2 id="q3-title">Inherited steering skills support zero-shot execution on held-out tasks</h2></header>
+<div id="sim" class="evidence-grid transfer-evidence"><div><p>Before any target-task strategy update, RDT-1B with inherited skills succeeds on 41.7% of rollouts across held-out tasks T8 and T9. On held-out suites it reaches 40% on Goal and 55% on Spatial. π₀.₅ reaches 38% on Goal-Swap.</p>
+<p>These trials show that SteeringRSI can use previously acquired skills to complete new tasks before adapting to target-task feedback. Isolating the effect of skill inheritance in simulation would require a matched empty-library comparison.</p></div>
+<figure class="fig result-chart"><a class="zoom" href="assets/fig/q3.webp" data-label="Fig. 3e. Zero-shot success with inherited skills on held-out tasks and suites."><img loading="lazy" src="assets/fig/q3.webp" alt="Fig. 3e. Zero-shot success with inherited skills on held-out tasks and suites."></a><figcaption><b>Fig. 3e.</b> RDT-1B on T8/T9, Goal and Spatial, and π₀.₅ on Goal-Swap. Error bars show 95% Wilson intervals.</figcaption></figure></div>
+</div></section>
+<section id="q4" class="answer band" aria-labelledby="q4-title"><div class="wrap"><header class="head"><p class="eyebrow">Q4</p><h2 id="q4-title">Simulation-derived steering skills improve zero-shot success on physical robots</h2></header>
+<p class="result-lead" id="reuse">On X-Trainer and Unitree, we held π₀.₅ and the steering system fixed and changed only the skill library. On each robot, simulation-derived skills raised Pick Fruit success from 3/10 to 5/10 and Stack Cups success from 2/10 to 4/10. The gain appeared in all four robot–task combinations, bringing pooled success from 25% to 45%.</p>
 <div class="tablewrap" tabindex="0" role="region" aria-label="Table II. Zero-shot successes in ten physical trials per condition">
 <table class="res">
 <caption>Table II. Zero-shot successes in ten physical trials per condition</caption>
@@ -256,8 +178,10 @@
 <tr><th scope="row">Unitree</th><td>Pick Fruit</td><td>3/10</td><td><strong>5/10</strong></td></tr>
 <tr><th scope="row">Unitree</th><td>Stack Cups</td><td>2/10</td><td><strong>4/10</strong></td></tr></tbody></table>
 </div>
+<p class="evidence-note">Each condition comprised ten trials. The observed gain of two successes per condition supports transfer at the start of physical deployment, while its magnitude remains uncertain.</p>
+<a class="zoom figure-link" href="assets/fig/fig3.png" data-label="Fig. 3. Panel c shows start and final states for Pick Fruit and Stack Cups on X-Trainer and Unitree.">View robot start and final states in Fig. 3c</a>
 </div></section>
-<section id="cite" class="band">
+<section id="cite">
 <div class="wrap">
 <div class="head">
 <p class="eyebrow">Citation</p>

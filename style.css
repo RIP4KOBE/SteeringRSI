@@ -232,3 +232,38 @@ table.res{min-width:650px}.res caption{text-align:left;font-weight:700;padding:1
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .fig a.zoom{width:100%}.fig.concept a.zoom{aspect-ratio:651/645} #method .fig a.zoom{aspect-ratio:1020.6/608.5}
+
+#idea .head, #method .head {max-width: 960px}
+#method .head h2 {font-size: clamp(25px, 2.7vw, 36px); line-height: 1.23; text-wrap: pretty}
+.question-index {
+  list-style: none; margin: 0; padding: 0; display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 5vw, 64px);
+}
+.question-index a {
+  display: grid; grid-template-columns: 2.4rem 1fr; gap: .5rem; align-items: baseline;
+  padding: 1.05rem 0; border-top: 1px solid var(--line); color: var(--ink);
+  font-weight: 600; line-height: 1.5;
+}
+.question-index a span {font: 600 .85rem/1.4 var(--mono); color: var(--accent)}
+.question-index a:hover, .question-index a:focus-visible {color: var(--accent)}
+.answer .head {max-width: 920px; margin-bottom: 18px}
+.answer .head .eyebrow {margin: 0 0 10px; color: var(--accent)}
+.answer h2 {text-wrap: pretty}
+.result-lead, .transfer-evidence p {max-width: 82ch; margin: 0 0 1.15rem; color: var(--ink2); line-height: 1.7}
+.answer .tablewrap {margin: 24px 0 32px}
+.evidence-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(20px, 4vw, 48px); margin-top: 28px}
+.evidence-grid > * {min-width: 0}
+.result-chart img {height: auto; width: 100%}
+.answer .evidence-note, .answer .result-chart figcaption {font-size: .92rem; color: var(--ink2); line-height: 1.6; margin: .85rem 0 0}
+.rollout-list {border-block: 1px solid var(--line); margin-top: 28px; padding: .95rem 0}
+.rollout-list summary {font-weight: 650; cursor: pointer; color: var(--accent)}
+.rollout-list[open] {padding-bottom: 1.4rem}
+.single-rollout {max-width: 680px; margin-top: 18px}
+.figure-link {display: inline-block; margin-top: .9rem; text-decoration: underline; text-underline-offset: .2em}
+#q4 .tablewrap {max-width: 860px; margin-bottom: 15px}
+#q4 .res {min-width: 0; width: 100%}
+@media (max-width: 740px) {
+  .question-index, .evidence-grid {grid-template-columns: 1fr}
+  .answer, #results {padding-block: 54px}
+  #q4 .res th, #q4 .res td {padding-inline: 7px; white-space: normal}
+}
