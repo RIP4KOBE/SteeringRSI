@@ -12,7 +12,7 @@ Serve this directory with `python -m http.server 8000` and open `http://localhos
 
 - Edit `index.html` for the abstract, experiments, captions and citation. All relative URLs work with the project subpath.
 - Replace `assets/SteeringRSI.pdf` with the public manuscript. Figures 1 and 2 are rendered from its embedded vector objects. Figure 3 is the embedded full-resolution image. The task stills and chart details are crops of this same Figure 3.
-- The gallery includes nine side-by-side comparisons, their eighteen individual clips, and seven further rollouts. Keep media and matching JPEG posters in `assets/videos/` and `assets/posters/`. Each original simulation condition is labeled; real robot tiles are start and final states.
+- The gallery includes nine side-by-side comparisons, their eighteen individual clips, and seven further rollouts. Keep media and matching JPEG posters in `assets/videos/` and `assets/posters/`. Each clip identifies its simulation condition.
 - Table I reproduces the policy-specific suite rows and Table II gives successes out of ten. Q3 reports observed success with inherited skills, while Q4 compares against an empty library.
 - `site.js` implements the theme, responsive navigation, video previews, accessible media dialog and BibTeX copy control.
 
