@@ -47,8 +47,11 @@ h3{font:700 19px/1.3 var(--sans);margin:0}
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-subtitle{max-inline-size:36ch;font:700 clamp(20px,2.7vw,34px)/1.32 var(--sans);letter-spacing:-.015em;text-wrap:balance}
 .hero-subtitle span{white-space:nowrap}
-.authors{margin:30px 0 4px;font-size:17px}.au{white-space:nowrap}.authors sup,.affils sup{font-size:.68em;margin-left:1px}
-.affils{margin:0 0 30px;font-size:13.5px;color:rgba(255,255,255,.72);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}
+.authors{margin:24px auto 8px;font-size:clamp(15px,1.35vw,18px);line-height:1.65;text-wrap:balance}
+.au{white-space:nowrap}.authors sup,.affils sup,.author-notes sup{font-size:.72em;line-height:0}
+.authors sup{margin-left:2px}
+.affils,.author-notes{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 16px;color:rgba(255,255,255,.88);font-size:13.5px;line-height:1.5}
+.affils{margin:0}.author-notes{margin:8px 0 24px;font-size:12.5px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font:600 15px/1 var(--sans);color:#fff;
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);transition:transform .15s,background .15s}
@@ -217,7 +220,7 @@ footer{padding:36px 0;color:var(--ink3);font-size:13.5px;border-top:1px solid va
 
 /* Project-specific media and the three-level method. */
 html{scrollbar-gutter:stable}
-.hero-in{width:100%}.authors{margin-bottom:29px}
+.hero-in{width:100%}
 .menu{display:none}.motion{position:absolute;right:24px;bottom:24px;background:#122033a8;color:white;border:1px solid #ffffff55;border-radius:20px;padding:7px 13px;cursor:pointer}
 @media(max-width:880px){.menu{display:block;margin-left:auto;background:transparent;color:white;font:600 14px var(--sans);border:1px solid #8888;border-radius:18px;padding:7px 14px}.nav.solid .menu{color:var(--ink)}.nav .theme{margin-left:0}.nav.open .links{display:flex;position:absolute;top:56px;left:12px;right:12px;flex-wrap:wrap;padding:16px 18px;gap:14px 19px;background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.nav.open .links a{color:var(--ink)}}
 @media(max-width:480px){.brand{font-size:clamp(44px,12.1vw,60px)}.wrap{padding:0 17px}.hero-in{padding-left:16px;padding-right:16px}.kicker{font-size:10px;letter-spacing:.045em}.btn{padding:9px 13px}.motion{right:12px;bottom:14px}}

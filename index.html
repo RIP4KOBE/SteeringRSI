@@ -11,7 +11,23 @@
 </div>
 <div class="hero-in">
 <h1><span class="brand">SteeringRSI</span><span class="hero-subtitle">Self-Improving Steering for <span>Persistent Deployment</span> of <span>Generalist Robot Policies</span></span></h1>
-<p class="authors">Anonymous Authors</p>
+<p class="authors">
+  <span class="au">Zhuo Li<sup>1,3,*</sup></span>,
+  <span class="au">Zheng Sun<sup>1,*</sup></span>,
+  <span class="au">Dijia Zhan<sup>2,3,*</sup></span>,
+  <span class="au">Zhihao Li<sup>1,*</sup></span>,
+  <span class="au">Yiming Chen<sup>1,3</sup></span>,
+  <span class="au">Dianxi Li<sup>1,3</sup></span>,
+  <span class="au">Zhipeng Dong<sup>3</sup></span>,
+  <span class="au">Fei Chen<sup>1,3,4,‡</sup></span>
+</p>
+<p class="affils">
+  <span><sup>1</sup> The Chinese University of Hong Kong</span>
+  <span><sup>2</sup> South China University of Technology</span>
+  <span><sup>3</sup> Φ-Institute</span>
+  <span><sup>4</sup> Shenzhen Loop Area Institute</span>
+</p>
+<p class="author-notes"><span><sup>*</sup> Equal contribution</span><span><sup>‡</sup> Corresponding author</span></p>
 <div class="btns"><a class="btn primary" href="assets/SteeringRSI.pdf"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.8"></path><path d="M14 3v5h5M10 13h6M10 17h6" stroke="currentColor" stroke-width="1.8"></path></svg><span>Paper PDF</span></a><a class="btn" href="#cite"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M5 17V11a4 4 0 014-4M13 17v-6a4 4 0 014-4" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg><span>BibTeX</span></a>
 </div>
 </div><a class="scroll" href="#idea" aria-label="Explore the idea"><span></span></a><button class="motion" aria-label="Pause background video">Pause</button></header>
@@ -32,7 +48,7 @@
 <div class="wrap">
 <div class="head">
 <p class="eyebrow">Method</p>
-<h2>Evolve actions. Refine strategies. Reuse skills.</h2>
+<h2>Steer actions. Refine strategies. Reuse skills.</h2>
 </div>
 <figure class="fig wide "><a class="zoom" href="assets/fig/fig2.webp" data-label="Figure 2. The three levels of evolution in SteeringRSI."><img loading="lazy" src="assets/fig/fig2.webp" alt="Figure 2. The three levels of evolution in SteeringRSI."></a>
 <figcaption><b>Fig. 2.</b> We introduce SteeringRSI, a self-improving steering framework that distills knowledge gained during adaptation into reusable steering skills for persistent deployment. SteeringRSI adapts a frozen policy for persistent deployment at three levels. <i>Action evolution (top left).</i> Within each action chunk, Evolutionary Steering refines candidates toward the task objective. <i>Steering evolution (top right).</i> Across rollouts, SteeringRSI uses execution feedback to link effective strategy revisions to specific physical conditions. <i>Skill evolution (bottom).</i> Across tasks, it distills this knowledge into steering skills for later deployments.</figcaption></figure>
@@ -206,13 +222,13 @@
 </div>
 <div class="bib"><button type="button" class="copy">Copy</button><pre id="bibtex">@unpublished{steeringrsi,
   title = {{SteeringRSI}: Self-Improving Steering for Persistent Deployment of Generalist Robot Policies},
-  author = {{Anonymous Authors}},
+  author = {Li, Zhuo and Sun, Zheng and Zhan, Dijia and Li, Zhihao and Chen, Yiming and Li, Dianxi and Dong, Zhipeng and Chen, Fei},
   note = {Manuscript}
 }</pre>
 </div>
 </div></section>
 <footer>
-<div class="wrap">SteeringRSI · Anonymous Authors<br><a href="https://zainzh.github.io/RESET/">Project page design adapted from RESET</a> · <a href="licenses/RESET-MIT.txt">Template license</a>
+<div class="wrap">SteeringRSI<br><a href="https://zainzh.github.io/RESET/">Project page design adapted from RESET</a> · <a href="licenses/RESET-MIT.txt">Template license</a>
 </div></footer>
 <dialog class="viewer" aria-labelledby="viewer-caption"><button type="button" class="lb-x" aria-label="Close enlarged media">×</button>
 <div class="lb-in">
